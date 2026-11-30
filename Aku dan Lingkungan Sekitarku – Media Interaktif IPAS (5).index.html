@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aku dan Lingkungan Sekitarku – Media Interaktif IPAS</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9f2bd;--sky:#b6e4ff;--card:#fffef8;--ink:#27402b;--green:#3f9b4f;--leaf:#8fd16b;--sun:#ffc93c;--clay:#e2793f;--bad:#d9534f;--line:#cfe3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17261b;--sky:#1d3340;--card:#223a29;--ink:#eaf5e2;--green:#6fcf7f;--leaf:#4f9d45;--sun:#ffd466;--clay:#f09a62;--bad:#ff8a80;--line:#385a40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17261b;--sky:#1d3340;--card:#223a29;--ink:#eaf5e2;--green:#6fcf7f;--leaf:#4f9d45;--sun:#ffd466;--clay:#f09a62;--bad:#ff8a80;--line:#385a40;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:linear-gradient(var(--sky),var(--bg) 40%);}
+h1,h2,h3{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.15;margin:.2em 0}
+#app{max-width:880px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:10px 14px 14px}
+header{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+.ib{border:0;background:var(--card);border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+main{flex:1;padding:10px 0}
+.card{background:var(--card);border-radius:28px;padding:18px;margin:12px 0;border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.btn{font:700 1.05rem 'Baloo 2',sans-serif;border:0;border-radius:16px;padding:10px 20px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);margin:4px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.alt{background:var(--sun);color:#3a2e00}.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,.opt:focus-visible,.it:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+nav{display:flex;justify-content:space-between;gap:8px}
+.hero{text-align:center}
+.hero h1{font-size:clamp(2rem,8vw,3.4rem);color:var(--green);font-weight:800}
+.scene-art{font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:.1em}
+.bob{display:inline-block;animation:bob 2.4s ease-in-out infinite}.bob:nth-child(2){animation-delay:.3s}.bob:nth-child(3){animation-delay:.6s}.bob:nth-child(4){animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.goal{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0;opacity:0;transform:translateX(-30px);animation:in .5s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.goal b{font-size:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.tile .e{font-size:2.6rem;display:block}.tile.on{border-color:var(--green);background:var(--leaf);color:#12260f}
+.info{background:var(--sun);color:#3a2e00;border-radius:16px;padding:12px 14px;margin-top:10px;min-height:3em}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{font:inherit;font-weight:700;text-align:left;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}
+.opt.ok{background:var(--leaf);border-color:var(--green);color:#12260f}.opt.no{background:#f7c9c5;border-color:var(--bad);color:#4a1511}
+.fb{font-weight:700;margin-top:6px}.fb.ok{color:var(--green)}.fb.no{color:var(--bad)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bin{min-height:120px;border:3px dashed var(--green);border-radius:18px;padding:8px;text-align:center;cursor:pointer}
+.bin h3{font-size:1.1rem}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;min-height:60px}
+.it{font:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 10px;cursor:grab;color:inherit}
+.it.sel{border-color:var(--clay);background:var(--sun);color:#3a2e00}
+.it.right{border-color:var(--green)}.it.wrong{border-color:var(--bad)}
+.score{font:800 1.3rem 'Baloo 2',sans-serif;color:var(--clay)}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink);min-height:64px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal .card{max-width:520px;max-height:85%;overflow:auto;margin:0}
+ul{padding-left:1.2em}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--leaf));opacity:.55;pointer-events:none;z-index:-1}
+.btn{font-size:1.15rem;border-radius:20px;transition:transform .15s}.btn:hover{transform:scale(1.05)}
+.tile{transition:transform .15s}.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.cl{animation:dr 10s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(40px)}}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tg .tile{padding:6px}
+footer{font-size:.82rem;text-align:center;margin-top:10px;padding:8px 12px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.goal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <button class="ib" id="home" title="Menu utama" aria-label="Menu utama">🏠</button>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <button class="ib" id="say" title="Dengarkan narasi" aria-label="Dengarkan narasi">🗣️</button>
+  <button class="ib" id="snd" title="Musik latar" aria-label="Musik latar">🔇</button>
+ </header>
+ <main id="main"></main>
+ <nav id="nav"></nav>
+ <footer><b>Tim Pengembang Media Pembelajaran Interaktif IPAS:</b> Dr. Anna Maria Oktaviani, M. Pd · Neneng Humairoh · Siti Nur Hasanah · Renawati · Ashar Afdal Fauzi · Miftah Arrizqi · Riska Tiana · Nisa Nuraini · Nurul Fadilah · Ganang Wifajul</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s), M=$('#main'), N=$('#nav');
+const DEV=['Dr. Anna Maria Oktaviani, M. Pd','Neneng Humairoh','Siti Nur Hasanah','Renawati','Ashar Afdal Fauzi','Miftah Arrizqi','Riska Tiana','Nisa Nuraini','Nurul Fadilah','Ganang Wifajul'];
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let cur=0, total=0, sound=false, ac, mt;
+
+/* ---------- suara ---------- */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+$('#say').onclick=()=>speak(M.innerText.slice(0,900));
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent=sound?'🔊':'🔇';
+ try{if(sound){ac=ac||new (window.AudioContext||window.webkitAudioContext)();const sc=[0,2,4,7,9,12,9,7,4,2];let i=0;
+  mt=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=261.6*Math.pow(2,sc[i++%sc.length]/12);g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.5)},500)}else clearInterval(mt)}catch(e){}};
+function beep(ok){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?880:200;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}
+
+/* ---------- mesin soal ---------- */
+function qa(el,qs,done,showScore){let i=0,s=0;
+ (function show(){const q=qs[i];el.innerHTML='';
+  const c=h('div','',`<h3>${showScore?'':''}Soal ${i+1} dari ${qs.length}</h3><p><b>${q.q}</b></p>`);const box=h('div','opts');
+  const fb=h('div','fb');let locked=false;
+  shuf(q.o.map((t,k)=>({t,k}))).forEach(({t,k})=>{const b=h('button','opt',t);b.onclick=()=>{if(locked)return;locked=true;const ok=k===q.a;if(ok)s++;beep(ok);
+    b.classList.add(ok?'ok':'no');if(!ok)[...box.children].find(x=>x.textContent===q.o[q.a]).classList.add('ok');
+    fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Hebat, jawabanmu benar! ':'Ayo coba lagi nanti. ')+(q.x||'');
+    const nx=h('button','btn',i<qs.length-1?'Soal berikutnya':'Lihat hasil');nx.onclick=()=>{i++;i<qs.length?show():done(s)};c.append(nx)};box.append(b)});
+  c.append(box,fb);el.append(c)})()}
+
+/* ---------- mesin seret / ketuk ---------- */
+function sortGame(el,items,groups,done){let sel=null,score=0,left=items.length;el.innerHTML='';
+ const pool=h('div','pool'),bins=h('div','bins'),fb=h('div','fb');
+ el.append(h('p','',"<b>Seret gambar ke dalam kelompok yang tepat!</b> <small>(di layar sentuh: ketuk gambar, lalu ketuk kelompok)</small>"),pool,bins,fb);
+ const place=(b,g)=>{if(!b)return;const ok=+b.dataset.g===g;if(ok)score++;beep(ok);
+  fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Hebat, jawabanmu benar!':'Ayo coba lagi! '+b.dataset.n+' termasuk '+groups[b.dataset.g];
+  if(ok){b.classList.add('right');b.draggable=false;binEls[g].append(b);left--;if(!left)setTimeout(()=>done(score),700)}else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),600)}b.classList.remove('sel');sel=null};
+ const binEls=groups.map((g,k)=>{const b=h('div','bin',`<h3>${g}</h3>`);b.onclick=()=>place(sel,k);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();place(document.getElementById(e.dataTransfer.getData('t')),k)};bins.append(b);return b});
+ items.forEach((it,k)=>{const b=h('button','it',`<span style="font-size:1.8rem">${it.e}</span><br>${it.n}`);b.id='it'+Math.random().toString(36).slice(2);b.dataset.g=it.g;b.dataset.n=it.n;b.draggable=true;
+  b.ondragstart=e=>e.dataTransfer.setData('t',b.id);b.onclick=()=>{if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel')};pool.append(b)})}
+
+/* ---------- data ---------- */
+const HM=[{e:'🧒',n:'Anak',g:0},{e:'🐱',n:'Kucing',g:0},{e:'🌳',n:'Pohon',g:0},{e:'🌻',n:'Bunga',g:0},{e:'🐔',n:'Ayam',g:0},{e:'🪑',n:'Kursi',g:1},{e:'🪨',n:'Batu',g:1},{e:'📘',n:'Buku',g:1},{e:'🧰',n:'Kotak',g:1},{e:'⚽',n:'Bola',g:1}];
+const TG=[['Menyapu halaman, merapikan barang, dan membuang sampah pada tempatnya membuat rumah bersih dan nyaman.'],['Menjaga kebersihan kelas, merawat tanaman, dan menjaga fasilitas sekolah membuat kita betah belajar.'],['Menjaga kebersihan jalan, taman umum, dan tempat ibadah membuat lingkungan masyarakat nyaman untuk semua.']];
+const QZ=[
+{q:'Segala sesuatu yang ada di sekitar kita dan memengaruhi kehidupan kita disebut …',o:['Lingkungan sekitar','Mainan','Pakaian','Makanan'],a:0,x:'Itulah lingkungan sekitar.'},
+{q:'Tempat kita tinggal bersama keluarga disebut lingkungan …',o:['Rumah','Sekolah','Pasar','Hutan'],a:0,x:'Rumah adalah lingkungan tempat tinggal keluarga.'},
+{q:'Perpustakaan dan ruang kelas ada di lingkungan …',o:['Rumah','Sekolah','Masyarakat','Laut'],a:1,x:'Kelas dan perpustakaan ada di sekolah.'},
+{q:'Taman umum dan tempat ibadah termasuk lingkungan …',o:['Kamar','Kelas','Masyarakat','Dapur'],a:2,x:'Tempat umum ada di lingkungan masyarakat.'},
+{q:'Berikut yang termasuk benda hidup adalah …',o:['Batu','Kucing','Meja','Buku'],a:1,x:'Kucing tumbuh, makan, dan berkembang biak.'},
+{q:'Berikut yang termasuk benda mati adalah …',o:['Pohon','Ayam','Kursi','Anak'],a:2,x:'Kursi tidak tumbuh dan tidak bernapas.'},
+{q:'Salah satu ciri benda hidup adalah …',o:['Tidak butuh makan','Tumbuh','Tidak bergerak','Tidak berubah'],a:1,x:'Benda hidup tumbuh dan berkembang.'},
+{q:'Manfaat lingkungan yang bersih adalah …',o:['Banyak penyakit','Nyaman dan sehat','Bau tidak sedap','Kotor'],a:1,x:'Lingkungan bersih membuat kita sehat dan nyaman.'},
+{q:'Sampah sebaiknya dibuang …',o:['Di selokan','Di halaman','Di tempat sampah','Di sungai'],a:2,x:'Buang sampah pada tempatnya.'},
+{q:'Melihat teman membuang sampah sembarangan, kamu sebaiknya …',o:['Ikut membuang','Menegur dengan sopan','Diam saja','Menertawakan'],a:1,x:'Menegur dengan sopan adalah perilaku peduli.'},
+{q:'Hewan dan tumbuhan termasuk benda …',o:['Mati','Hidup','Keras','Beku'],a:1,x:'Hewan dan tumbuhan adalah makhluk hidup.'},
+{q:'Di rumah, setelah bermain kita sebaiknya …',o:['Membiarkan mainan berserakan','Merapikan mainan','Membuang mainan','Pergi saja'],a:1,x:'Merapikan barang menjaga rumah tetap nyaman.'},
+{q:'Salah satu cara merawat taman sekolah adalah …',o:['Menyiram tanaman','Menginjak bunga','Memetik semua daun','Membuang sampah di taman'],a:0,x:'Tanaman butuh air agar tumbuh.'},
+{q:'Lingkungan yang kotor dapat menyebabkan …',o:['Tubuh kuat','Penyakit','Udara segar','Rasa nyaman'],a:1,x:'Lingkungan kotor menjadi sumber penyakit.'},
+{q:'Contoh lingkungan masyarakat adalah …',o:['Kamar tidur','Jalan dan taman umum','Meja belajar','Tas sekolah'],a:1,x:'Jalan dan taman umum dipakai bersama.'},
+{q:'Batu dan kursi tidak dapat …',o:['Dipindahkan','Tumbuh dan berkembang biak','Dilihat','Disentuh'],a:1,x:'Benda mati tidak tumbuh dan berkembang biak.'}];
+
+const MOT=['Kamu hebat! Terus semangat!','Pintar sekali, lanjutkan!','Keren! Sedikit lagi selesai!','Luar biasa, kamu Penjaga Lingkungan sejati!','Taman jadi bersih berkat kamu!'];
+
+const ART=`<svg viewBox="0 0 400 150" style="width:100%;max-height:170px" role="img" aria-label="Anak-anak di dekat rumah, sekolah, dan pohon"><circle cx="350" cy="30" r="20" fill="#ffd23f"/><g class="cl" fill="#fff"><ellipse cx="80" cy="30" rx="30" ry="12"/><ellipse cx="105" cy="24" rx="22" ry="12"/></g><path d="M0 120Q100 100 200 118T400 112V150H0Z" fill="#7bc45c"/><rect x="30" y="80" width="60" height="42" fill="#f4a261"/><path d="M24 82L60 52L96 82Z" fill="#c8553d"/><rect x="52" y="100" width="16" height="22" fill="#6b4226"/><rect x="130" y="70" width="110" height="52" fill="#f6e27a"/><path d="M125 72h120L185 46Z" fill="#e2793f"/><rect x="175" y="96" width="20" height="26" fill="#6b4226"/><rect x="143" y="84" width="18" height="16" fill="#9bd7f5"/><rect x="210" y="84" width="18" height="16" fill="#9bd7f5"/><path d="M185 46V26l22 6-22 6" fill="#d9534f"/><rect x="283" y="86" width="9" height="36" fill="#7a4e2b"/><circle cx="288" cy="74" r="26" fill="#3f9b4f"/><circle cx="335" cy="112" r="8" fill="#ffd9b3"/><rect x="329" y="120" width="12" height="16" rx="4" fill="#4aa3df"/><circle cx="360" cy="114" r="8" fill="#ffd9b3"/><rect x="354" y="122" width="12" height="16" rx="4" fill="#e2793f"/></svg>`;
+/* ---------- scene ---------- */
+const S=[];
+S[0]=()=>{M.innerHTML=`<div class="card hero">${ART}
+<h1>AKU DAN LINGKUNGAN SEKITARKU</h1><h3>Mata Pelajaran: IPAS</h3><p>Ayo belajar mengenal rumah, sekolah, dan taman di sekitarmu!</p>
+<p><button class="btn" id="go">▶ Mulai Pembelajaran</button><button class="btn alt" id="pt">📖 Petunjuk Penggunaan</button><button class="btn ghost" id="pf">👥 Profil Pengembang</button></p>
+<small>Pengembang: ${DEV.join(', ')}</small></div>`;
+ $('#go').onclick=()=>go(1);$('#pt').onclick=()=>modal('Petunjuk Penggunaan','<ul><li>Tekan <b>Lanjut</b> dan <b>Kembali</b> untuk berpindah halaman.</li><li>Tekan 🗣️ untuk mendengarkan narasi.</li><li>Tekan 🔇 untuk menyalakan musik.</li><li>Pilih jawaban dengan menekannya. Pada permainan, seret atau ketuk gambar.</li><li>Tekan 🏠 untuk kembali ke menu utama.</li></ul>');
+ $('#pf').onclick=()=>modal('Profil Pengembang','<p>Pengembang Media Pembelajaran Interaktif:</p><ul>'+DEV.map(d=>`<li>${d}</li>`).join('')+'</ul>')};
+S[1]=()=>{const g=[['🔍','Menjelaskan pengertian lingkungan sekitar.'],['🏘️','Mengenali lingkungan rumah, sekolah, dan masyarakat.'],['🌱','Mengidentifikasi benda hidup dan benda mati.'],['🧹','Menjelaskan pentingnya menjaga kebersihan lingkungan.'],['💚','Menunjukkan perilaku peduli dan bertanggung jawab terhadap lingkungan.']];
+ M.innerHTML='<h2>Tujuan Pembelajaran</h2><p>Setelah belajar, kamu diharapkan mampu:</p>'+g.map((x,i)=>`<div class="goal" style="animation-delay:${i*.6}s"><b>${x[0]}</b><span>${i+1}. ${x[1]}</span></div>`).join('')};
+S[2]=()=>{const t=[['🏠','Rumah','Rumah adalah tempat kita tinggal bersama keluarga.'],['🏫','Sekolah','Sekolah adalah tempat kita belajar bersama guru dan teman.'],['🏘️','Masyarakat','Masyarakat adalah tempat kita bertetangga, ada jalan, taman, dan tempat ibadah.']];
+ M.innerHTML=ART+'<h2>Mengenal Lingkungan Sekitar</h2><div class="card"><p><b>Lingkungan sekitar</b> adalah segala sesuatu yang berada di sekitar kita dan memengaruhi kehidupan kita.</p><p>Tekan gambar untuk belajar:</p><div class="grid" id="gt"></div><div class="info" id="inf">Tekan salah satu gambar.</div></div><div class="card" id="q"></div>';
+ t.forEach(x=>{const b=h('button','tile',`<span class="e">${x[0]}</span>${x[1]}`);b.onclick=()=>{$('#inf').textContent=x[2];document.querySelectorAll('.tile').forEach(k=>k.classList.remove('on'));b.classList.add('on')};$('#gt').append(b)});
+ qa($('#q'),[{q:'Di manakah kamu tinggal dan belajar?',o:['🏠🏫 Di lingkungan rumah, sekolah, dan masyarakat','🚀 Di bulan','🌊 Di dasar laut','❄️ Di kutub'],a:0,x:'Kita tinggal dan belajar di lingkungan sekitar.'}],()=>{$('#q').innerHTML='<p class="fb ok">Pertanyaan selesai. Tekan Lanjut ya!</p>'})};
+S[3]=()=>{const A=[['🏠','Lingkungan Rumah',[['🌿','Halaman'],['🛏️','Kamar'],['🍳','Dapur'],['🌷','Taman'],['🗑️','Tempat sampah']]],['🏫','Lingkungan Sekolah',[['📚','Ruang kelas'],['⛹️','Halaman'],['🌳','Taman'],['📖','Perpustakaan']]],['🏘️','Lingkungan Masyarakat',[['🛣️','Jalan'],['🌲','Taman umum'],['🕌','Tempat ibadah'],['🏡','Permukiman']]]];
+ M.innerHTML='<h2>Rumah, Sekolah, dan Masyarakat</h2>';
+ A.forEach((a,i)=>{const c=h('div','card',`<h3>${a[0]} ${a[1]}</h3><div class="grid"></div><div class="info">Tekan gambar untuk melihat info.</div>`);
+  a[2].forEach(p=>{const b=h('button','tile',`<span class="e">${p[0]}</span>${p[1]}`);b.onclick=()=>{c.querySelector('.info').textContent=p[1]+': '+TG[i][0]};c.querySelector('.grid').append(b)});M.append(c)})};
+S[4]=()=>{M.innerHTML='<h2>Benda Hidup dan Benda Mati</h2><div class="card"><p>🌱 <b>Benda hidup</b>: manusia, hewan, dan tumbuhan. Cirinya: tumbuh, membutuhkan makanan atau nutrisi, dan berkembang biak.</p><p>🪨 <b>Benda mati</b>: meja, kursi, batu, buku, dan benda lain yang tidak memiliki ciri-ciri kehidupan.</p><div class="info">💡 Tahukah kamu? Api, awan, dan air bukan makhluk hidup karena tidak tumbuh dan tidak berkembang biak.</div></div><div class="card" id="sg"></div>';
+ const fix=HM.map(x=>x.n==='Meja'?{...x,e:'🪑'}:x.n==='Kursi'?{...x,e:'💺'}:x);
+ sortGame($('#sg'),shuf(fix),['Benda Hidup','Benda Mati'],s=>{$('#sg').innerHTML=`<p class="score">Selesai! Skor: ${s} dari ${fix.length} 🎉</p>`})};
+S[5]=()=>{M.innerHTML='<h2>Menjaga Kebersihan Lingkungan</h2><div class="card"><p>Manfaat lingkungan yang bersih:</p><ul><li>Membuat lingkungan nyaman.</li><li>Mengurangi sumber penyakit.</li><li>Menjaga keindahan lingkungan.</li><li>Membantu makhluk hidup hidup dengan baik.</li></ul><div class="grid"><div class="tile"><span class="e">🌈🌳🧒</span>Lingkungan bersih: sehat dan indah</div><div class="tile"><span class="e">🗑️🦟🤢</span>Lingkungan kotor: bau dan banyak penyakit</div></div></div><div class="card" id="q"></div>';
+ qa($('#q'),[{q:'Kamu melihat sampah berserakan di halaman sekolah. Apa yang sebaiknya kamu lakukan?',o:['Membiarkannya saja','Memungut dan membuangnya ke tempat sampah','Menendangnya ke selokan','Menyuruh teman membereskan sendiri'],a:1,x:'Memungut sampah membuat sekolah bersih dan nyaman.'}],()=>{$('#q').innerHTML='<p class="fb ok">Kamu peduli lingkungan! Tekan Lanjut ya.</p>'})};
+S[6]=()=>{let pts=0,m=0;M.innerHTML='<h2>🦸 MISI PENJAGA LINGKUNGAN</h2><p>Bantu Dito membersihkan dan merawat lingkungan. Jawaban benar = 1 poin.</p><div class="card"><div class="score" id="sc">Skor: 0</div><div id="mi"></div></div>';
+ const Q=[
+  ()=>{$('#mi').innerHTML='<h3>Misi 1: Tempat sampah yang tepat</h3><div id="e"></div>';qa($('#e'),[{q:'Kulit pisang dibuang ke tempat sampah warna apa? (hijau = sisa makanan/daun, kuning = plastik/kertas)',o:['Hijau (sampah organik)','Kuning (plastik dan kertas)'].concat(['Dibuang ke sungai','Ditaruh di kolong meja']),a:0,x:'Kulit pisang adalah sampah organik.'},{q:'Botol plastik dibuang ke tempat sampah …',o:['Hijau (organik)','Kuning (plastik dan kertas)','Sungai','Selokan'],a:1,x:'Plastik masuk tempat sampah anorganik.'}],fin)},
+  ()=>{$('#mi').innerHTML='<h3>Misi 2: Kelompokkan benda</h3><div id="e"></div>';sortGame($('#e'),shuf(HM).slice(0,6),['Benda Hidup','Benda Mati'],fin)},
+  ()=>{$('#mi').innerHTML='<h3>Misi 3: Perilaku menjaga kebersihan</h3><div id="e"></div>';qa($('#e'),[{q:'Perilaku mana yang menjaga kebersihan?',o:['Membuang bungkus permen ke jalan','Menyapu kelas bergiliran','Mencoret dinding sekolah','Membiarkan piring kotor'],a:1,x:'Menyapu bergiliran menjaga kelas tetap bersih.'},{q:'Perilaku mana yang tepat di taman umum?',o:['Memetik semua bunga','Membawa pulang sampahmu','Menginjak rumput sambil berlari tanpa peduli','Membuang botol di semak'],a:1,x:'Taman umum dijaga bersama.'}],fin)},
+  ()=>{$('#mi').innerHTML='<h3>Misi 4: Tindakan yang tepat</h3><div id="e"></div>';qa($('#e'),[{q:'Di rumah, tanaman di halaman layu. Apa tindakanmu?',o:['Menyiramnya dengan air','Mencabutnya','Membiarkannya','Menginjaknya'],a:0,x:'Tumbuhan adalah benda hidup yang butuh air.'},{q:'Di sekolah, kran air menetes terus. Apa tindakanmu?',o:['Pura-pura tidak lihat','Menutup kran dan memberi tahu guru','Membuka lebih besar','Bermain air'],a:1,x:'Menjaga fasilitas sekolah itu penting.'}],fin)},
+  ()=>{$('#mi').innerHTML='<h3>Misi 5: Tangkap sampah!</h3><p>Ketuk hanya <b>sampah</b> (🥤🍌📰🥫🍬) dalam 20 detik. Jangan ketuk bunga dan hewan!</p><div class="score" id="tm">⏱ 20 | ✨ 0</div><div class="tg" id="tg"></div>';
+   const T=['🥤','🍌','📰','🥫','🍬'],G=['🌷','🐦','🦋','🌳','🐝'];let sc=0,t=20,tr=10,end=false;
+   const stop=()=>{if(end)return;end=true;clearInterval(iv);fin(Math.round(sc/5))};
+   const iv=setInterval(()=>{if(!$('#tg')){clearInterval(iv);return}t--;$('#tm').textContent='⏱ '+t+' | ✨ '+sc;if(t<=0)stop()},1000);
+   shuf(T.concat(T,G,G)).forEach(e=>{const b=h('button','tile',`<span class="e" style="font-size:1.8rem">${e}</span>`);b.onclick=()=>{if(b.disabled)return;const ok=T.includes(e);beep(ok);b.disabled=true;if(ok){sc++;tr--;b.textContent='✨';if(!tr)stop()}else{sc=Math.max(0,sc-1);b.textContent='❌'}$('#tm').textContent='⏱ '+t+' | ✨ '+sc};$('#tg').append(b)})}];
+ function fin(s){pts+=s;$('#sc').textContent='Skor: '+pts;const l=m>=4;$('#mi').innerHTML=`<p class="score">Misi ${m+1} selesai! +${s} poin</p><p>${MOT[m]}</p>`;m++;const b=h('button','btn',l?'🏆 Lihat Hasil Akhir':'Misi berikutnya');b.onclick=l?()=>{$('#mi').innerHTML=`<p class="score">Skor akhir: ${pts}</p><p>Kamu Penjaga Lingkungan! 🌍</p>`}:Q[m];$('#mi').append(b)}
+ Q[0]()};
+S[7]=()=>{M.innerHTML='<h2>Kuis Evaluasi</h2><div class="card" id="q"></div>';
+ qa($('#q'),shuf(QZ).slice(0,10),s=>{$('#q').innerHTML=`<div class="hero"><div class="scene-art">${s>=8?'🏆':s>=6?'🌟':'💪'}</div><h2>Skor akhir: ${s*10}</h2><p>Jawaban benar: ${s} dari 10</p><p>${s>=8?'Luar biasa! Kamu sangat paham!':s>=6?'Bagus! Sedikit lagi sempurna.':'Jangan menyerah, ayo ulangi belajar.'}</p></div>`})};
+S[8]=()=>{const q=['Apa yang kamu pelajari hari ini?','Apa saja contoh benda hidup dan benda mati di sekitarmu?','Bagaimana cara menjaga kebersihan lingkungan rumah dan sekolah?','Apa yang akan kamu lakukan untuk menjaga lingkungan?'];
+ M.innerHTML='<h2>Refleksi Pembelajaran</h2><div class="card">'+q.map((x,i)=>`<p><b>${i+1}. ${x}</b></p><textarea aria-label="Jawaban ${i+1}"></textarea>`).join('')+'<button class="btn" id="sv">Simpan Refleksi</button><p class="fb ok" id="ok"></p></div>';
+ $('#sv').onclick=()=>$('#ok').textContent='Terima kasih sudah menulis refleksimu. Hebat! 🌟'};
+S[9]=()=>{M.innerHTML=`<div class="card hero"><div class="scene-art"><span class="bob">🎉</span><span class="bob">🌍</span><span class="bob">💚</span></div>${ART}<h2>Selamat! Kamu telah menyelesaikan pembelajaran Aku dan Lingkungan Sekitarku.</h2><p>Yuk, terus jaga lingkungan agar tetap bersih, sehat, dan nyaman!</p>
+<p><button class="btn" id="a">🔁 Ulangi Pembelajaran</button><button class="btn alt" id="b">🏠 Kembali ke Menu Utama</button><button class="btn ghost" id="c">✅ Selesai</button></p><small>Pengembang: ${DEV.join(', ')}</small></div>`;
+ $('#a').onclick=()=>go(1);$('#b').onclick=()=>go(0);$('#c').onclick=()=>{M.innerHTML='<div class="card hero"><div class="scene-art">👋</div><h2>Sampai jumpa!</h2><p>Terima kasih sudah belajar bersama kami.</p></div>'}};
+
+function modal(t,b){const m=h('div','modal',`<div class="card"><h2>${t}</h2>${b}<button class="btn">Tutup</button></div>`);m.querySelector('button').onclick=()=>m.remove();document.body.append(m)}
+function go(n){cur=n;try{window.speechSynthesis.cancel()}catch(e){}
+ try{S[n]()}catch(e){M.innerHTML='<div class="card"><h2>Ups, halaman ini belum bisa dibuka</h2><p>Coba tekan tombol 🏠 atau muat ulang halaman.</p></div>';console.error(e)}
+ $('#prog').style.width=(n/9*100)+'%';N.innerHTML='';
+ if(n>0&&n<9){const b=h('button','btn ghost','◀ Kembali');b.onclick=()=>go(n-1);const f=h('button','btn',n===1?'Lanjutkan ▶':'Lanjut ▶');f.onclick=()=>go(n+1);N.append(b,f)}
+ window.scrollTo(0,0)}
+$('#home').onclick=()=>go(0);
+go(0);
+</script>
+</body>
+</html>
